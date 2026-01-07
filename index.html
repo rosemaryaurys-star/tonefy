@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tonefy | Your Smart Beauty Companion</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #FFFAF5; }
+        .soft-blue-bg { background-color: #DDEEF3; }
+        .soft-blue-text { color: #88C0D0; }
+        .pastel-blue-btn { background-color: #B9E5E8; color: #4A5568; }
+        .hidden { display: none; }
+        .fade-in { animation: fadeIn 0.4s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .shadow-soft { box-shadow: 0 15px 40px -10px rgba(136, 192, 208, 0.2); }
+    </style>
+</head>
+<body class="text-slate-700">
+
+    <section id="login-page" class="min-h-screen flex items-center justify-center p-6 fade-in">
+        <div class="max-w-md w-full bg-white p-10 rounded-[40px] shadow-soft text-center border border-blue-50">
+            <div class="mb-8">
+                <h1 class="text-4xl font-bold tracking-tighter"><span class="soft-blue-text">Tone</span><span class="text-slate-300">fy</span></h1>
+                <p class="text-[10px] uppercase tracking-[0.3em] text-blue-300 mt-2 font-bold">Personalized Beauty Tech</p>
+            </div>
+            <h2 class="text-2xl font-bold mb-2">Selamat Datang</h2>
+            <p class="text-gray-400 mb-8 text-sm">Masuk untuk memulai analisis skin tone gratis.</p>
+            <form id="loginForm" class="space-y-4">
+                <input type="email" placeholder="Email" class="w-full p-4 rounded-2xl bg-slate-50 border-none focus:ring-2 focus:ring-[#B9E5E8] outline-none" required>
+                <input type="password" placeholder="Password" class="w-full p-4 rounded-2xl bg-slate-50 border-none focus:ring-2 focus:ring-[#B9E5E8] outline-none" required>
+                <button type="submit" class="w-full py-4 pastel-blue-btn rounded-2xl font-bold hover:opacity-80 transition-all">Login</button>
+            </form>
+        </div>
+    </section>
+
+    <section id="onboarding-page" class="hidden min-h-screen flex items-center justify-center p-6 fade-in">
+        <div class="max-w-md w-full bg-white p-10 rounded-[40px] shadow-soft text-center">
+            <h2 class="text-2xl font-bold mb-2">Panggil Anda Siapa?</h2>
+            <p class="text-gray-400 mb-8 text-sm">Ini membantu kami memberikan rekomendasi yang lebih personal.</p>
+            <input type="text" id="userNameInput" placeholder="Nama Lengkap" class="w-full p-4 rounded-2xl bg-slate-50 border-none focus:ring-2 focus:ring-[#B9E5E8] outline-none mb-6">
+            <button onclick="saveName()" class="w-full py-4 pastel-blue-btn rounded-2xl font-bold">Lanjutkan</button>
+        </div>
+    </section>
+
+    <main id="main-app" class="hidden min-h-screen flex flex-col">
+        <nav class="bg-white/80 backdrop-blur-md sticky top-0 z-50 px-8 py-5 flex justify-between items-center border-b border-blue-50">
+            <h1 class="text-2xl font-bold tracking-tighter cursor-pointer" onclick="showPage('dashboard')"><span class="soft-blue-text">Tone</span><span class="text-slate-300">fy</span></h1>
+            <div class="hidden md:flex space-x-8 text-[11px] font-bold uppercase tracking-widest text-slate-400">
+                <button onclick="showPage('dashboard')" class="hover:text-blue-400">Beranda</button>
+                <button onclick="showPage('shop')" class="hover:text-blue-400">Toko</button>
+                <button onclick="showPage('scan-page')" class="hover:text-blue-400">AI Scan</button>
+                <button onclick="showPage('cart-page')" class="hover:text-blue-400"><i class="fa-solid fa-cart-shopping mr-1"></i> Keranjang (<span id="cart-count">0</span>)</button>
+            </div>
+            <button onclick="showPage('profile')" class="flex items-center space-x-3">
+                <span id="navName" class="text-sm font-bold text-slate-500">User</span>
+                <div class="w-10 h-10 rounded-full border-2 border-blue-100 p-0.5">
+                    <img src="https://ui-avatars.com/api/?background=B9E5E8&color=fff" class="w-full h-full rounded-full" id="navAvatar">
+                </div>
+            </button>
+        </nav>
+
+        <section id="dashboard" class="page-content p-8 max-w-6xl mx-auto w-full fade-in">
+            <div class="mb-10">
+                <h2 class="text-4xl font-bold mb-2">Halo, <span id="welcomeName" class="soft-blue-text italic">Beauty</span>! ✨</h2>
+                <p class="text-slate-400 italic">Temukan shade complexion yang paling pas untuk kulitmu.</p>
+            </div>
+
+            <div class="bg-white p-10 rounded-[50px] shadow-soft border border-blue-50 mb-12 flex flex-col md:flex-row items-center gap-10">
+                <div class="md:w-1/2">
+                    <span class="bg-blue-50 text-blue-400 text-[10px] font-bold px-4 py-1.5 rounded-full uppercase mb-4 inline-block">Teknologi Analisis Foto</span>
+                    <h3 class="text-3xl font-bold mb-4">Cek Shade & Personal Colour Secara Gratis</h3>
+                    <p class="text-slate-400 mb-8 text-sm leading-relaxed">Melalui fitur analisis foto, kamu dapat mengetahui shade cushion atau foundation yang paling cocok dan dapat langsung membeli produk tersebut di Tonefy.</p>
+                    <button onclick="showPage('scan-page')" class="pastel-blue-btn px-10 py-4 rounded-2xl font-bold hover:scale-105 transition-transform">Mulai Scan Sekarang</button>
+                </div>
+                <div class="md:w-1/2 flex justify-center">
+                    <img src="skintone.jpg" class="w-64 h-80 object-cover rounded-[40px] shadow-2xl rotate-2">
+                </div>
+            </div>
+            
+            <h4 class="text-xl font-bold mb-6">Unggulan Minggu Ini</h4>
+            <div id="featured-products" class="grid grid-cols-2 md:grid-cols-4 gap-6"></div>
+        </section>
+
+        <section id="shop" class="page-content hidden p-8 max-w-6xl mx-auto w-full fade-in">
+            <div class="mb-10">
+                <h2 class="text-3xl font-bold">Tonefy Store</h2>
+                <p class="text-slate-400 text-sm">Destinasi e-commerce kecantikan berbasis teknologi pertama di Indonesia.</p>
+            </div>
+            <div id="shop-products" class="grid grid-cols-2 md:grid-cols-4 gap-6"></div>
+
+            <div class="mt-20 p-12 bg-white rounded-[60px] border border-blue-50 shadow-soft text-center md:text-left">
+                <h4 class="text-2xl font-bold mb-4 soft-blue-text italic">Tentang Tonefy</h4>
+                <p class="text-slate-400 text-sm leading-relaxed max-w-2xl">
+                    Tonefy membantu pengguna menemukan produk kecantikan yang sesuai dengan skin tone dan personal colour mereka. Kami bekerja sama dengan brand dan distributor terpercaya untuk memastikan kualitas produk 100% original.
+                </p>
+            </div>
+        </section>
+
+        <section id="scan-page" class="page-content hidden p-8 max-w-2xl mx-auto w-full text-center fade-in py-20">
+            <h2 class="text-3xl font-bold mb-4">Analisis Skin Tone</h2>
+            <div id="upload-container" class="border-4 border-dashed border-blue-100 rounded-[50px] p-20 bg-white hover:bg-blue-50 transition-all cursor-pointer" onclick="document.getElementById('photoInput').click()">
+                <i class="fa-solid fa-camera text-6xl text-blue-200 mb-6"></i>
+                <p class="font-bold text-blue-300">Klik Untuk Unggah Foto Wajah</p>
+                <input type="file" id="photoInput" class="hidden" accept="image/*" onchange="handleScan(event)">
+            </div>
+            <div id="scan-loading" class="hidden mt-10">
+                <div class="w-12 h-12 border-4 border-blue-100 border-t-blue-400 rounded-full animate-spin mx-auto mb-4"></div>
+                <p class="text-blue-400 font-bold">Menganalisis Skin Tone Anda...</p>
+            </div>
+        </section>
+
+        <section id="result-page" class="page-content hidden p-8 max-w-4xl mx-auto w-full fade-in">
+            <div class="bg-white rounded-[50px] p-10 shadow-soft text-center mb-10 border border-blue-50">
+                <h2 class="text-2xl font-bold mb-6">Hasil Analisis Kulit</h2>
+                <div class="flex justify-center gap-4 mb-8">
+                    <div class="p-6 bg-blue-50 rounded-3xl"><p class="text-[10px] font-bold uppercase text-blue-400">Skin Tone</p><p id="res-tone" class="text-xl font-bold">Neutral</p></div>
+                    <div class="p-6 bg-blue-50 rounded-3xl"><p class="text-[10px] font-bold uppercase text-blue-400">Undertone</p><p class="text-xl font-bold">Cool</p></div>
+                </div>
+                <p class="text-slate-400 text-sm italic mb-4">"Berdasarkan hasil scan, shade berikut adalah yang paling cocok untukmu."</p>
+            </div>
+            <h4 class="text-xl font-bold mb-6">Rekomendasi Spesifik:</h4>
+            <div id="ai-recommends" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+        </section>
+
+        <div id="product-modal" class="hidden fixed inset-0 z-[100] bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-6">
+            <div class="bg-white max-w-4xl w-full rounded-[50px] overflow-hidden flex flex-col md:flex-row shadow-2xl relative">
+                <button onclick="closeModal()" class="absolute top-6 right-6 w-10 h-10 bg-slate-50 rounded-full flex items-center justify-center hover:bg-red-50 text-slate-400 hover:text-red-400"><i class="fa-solid fa-xmark"></i></button>
+                <div class="md:w-1/2 h-80 md:h-auto bg-slate-50">
+                    <img id="modal-img" src="" class="w-full h-full object-cover">
+                </div>
+                <div class="md:w-1/2 p-10">
+                    <p id="modal-brand" class="text-[10px] font-bold text-blue-300 uppercase tracking-widest mb-2"></p>
+                    <h2 id="modal-name" class="text-2xl font-bold mb-4"></h2>
+                    <p id="modal-price" class="text-xl font-bold text-slate-700 mb-6"></p>
+                    
+                    <div class="mb-8">
+                        <p class="text-xs font-bold mb-3 uppercase tracking-wider">Pilih Tone Warna:</p>
+                        <div class="flex gap-3" id="shade-options"></div>
+                        <p id="ai-match-alert" class="hidden mt-4 text-[10px] bg-green-50 text-green-600 font-bold px-3 py-1 rounded-full inline-block">✨ AI RECOMMENDATION FOR YOU</p>
+                    </div>
+
+                    <div class="flex gap-4">
+                        <button onclick="addToCartFromModal()" class="flex-1 py-4 pastel-blue-btn rounded-2xl font-bold shadow-lg">Masukan Keranjang</button>
+                        <button onclick="toggleFavoriteFromModal()" id="fav-btn" class="w-16 py-4 bg-slate-50 rounded-2xl flex items-center justify-center text-slate-300"><i class="fa-solid fa-heart text-xl"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section id="cart-page" class="page-content hidden p-8 max-w-4xl mx-auto w-full fade-in">
+            <h2 class="text-3xl font-bold mb-8">Keranjang Belanja</h2>
+            <div id="cart-items" class="space-y-4"></div>
+            <div id="cart-empty" class="text-center py-20 text-slate-300 font-bold italic">Keranjang Anda masih kosong.</div>
+            <div id="cart-summary" class="hidden mt-10 p-8 bg-white rounded-[40px] shadow-soft border border-blue-50 text-right">
+                <p class="text-slate-400 text-sm mb-2">Total Estimasi:</p>
+                <h3 id="cart-total" class="text-3xl font-bold text-slate-700 mb-6">Rp 0</h3>
+                <button onclick="alert('Checkout Berhasil! Pesanan akan diproses.')" class="pastel-blue-btn px-12 py-4 rounded-2xl font-bold">Bayar Sekarang</button>
+            </div>
+        </section>
+
+        <section id="profile" class="page-content hidden p-8 max-w-2xl mx-auto w-full fade-in">
+            <div class="bg-white rounded-[50px] p-10 shadow-soft text-center">
+                <div class="w-24 h-24 rounded-full mx-auto mb-6 p-1 border-2 border-blue-100">
+                    <img src="https://ui-avatars.com/api/?background=B9E5E8&color=fff" class="w-full h-full rounded-full" id="profileAvatar">
+                </div>
+                <h2 id="profileNameDisplay" class="text-2xl font-bold mb-10">User</h2>
+                <div class="text-left space-y-4">
+                    <div class="p-6 bg-slate-50 rounded-3xl">
+                        <label class="block text-[10px] font-bold text-slate-400 uppercase mb-2">Ganti Nama</label>
+                        <div class="flex gap-2">
+                            <input type="text" id="newNameInput" class="flex-1 bg-white p-3 rounded-xl border-none outline-none">
+                            <button onclick="updateName()" class="pastel-blue-btn px-6 rounded-xl font-bold">Save</button>
+                        </div>
+                    </div>
+                    <button onclick="location.reload()" class="w-full p-6 bg-red-50 text-red-400 font-bold rounded-3xl text-sm"><i class="fa-solid fa-power-off mr-2"></i> Logout</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const products = [
+            { id: 1, brand: 'SOMETHINC', name: 'Copy Paste Mesh Cushion', price: 185000, tone: 'Light', img: 'somethinc.jpg', shades: ['#F3E5D8', '#EBD2BC', '#D9B99D'] },
+            { id: 2, brand: 'LUXCRIME', name: '2-in-1 Cushion Foundation', price: 149000, tone: 'Neutral', img: 'luxcrime.jpg', shades: ['#EBD2BC', '#D9B99D', '#C19A7B'] },
+            { id: 3, brand: 'WARDAH', name: 'Colorfit Matte Cushion', price: 95000, tone: 'Tan', img: 'wardah.jpg', shades: ['#D9B99D', '#C19A7B', '#A0785A'] },
+            { id: 4, brand: 'MAKE OVER', name: 'Powerstay Demi-Matte', price: 215000, tone: 'Neutral', img: 'make over.jpg', shades: ['#F3E5D8', '#D9B99D', '#C19A7B'] },
+            { id: 5, brand: 'MOTHER OF PEARL', name: 'Cover Cushion MOP', price: 259000, tone: 'Light', img: 'mother.jpg', shades: ['#F3E5D8', '#EBD2BC'] },
+            { id: 6, brand: 'GLAD2GLOW', name: 'Milk Cushion SPF35', price: 89000, tone: 'Light', img: 'g2g.jpg', shades: ['#F3E5D8', '#EBD2BC'] },
+            { id: 7, brand: 'SKINTIFIC', name: 'Perfect Cushion Cover', price: 169000, tone: 'Neutral', img: 'skintifct.jpg', shades: ['#EBD2BC', '#D9B99D', '#C19A7B'] },
+            { id: 8, brand: 'TIRTIR', name: 'Filter Skin Cushion', price: 155000, tone: 'Tan', img: 'tirtir.jpg', shades: ['#D9B99D', '#C19A7B'] }
+        ];
+
+        let cart = [];
+        let favorites = [];
+        let currentUserTone = null;
+        let activeProduct = null;
+
+        // --- CORE UI LOGIC ---
+        function showPage(pageId) {
+            document.querySelectorAll('.page-content').forEach(p => p.classList.add('hidden'));
+            document.getElementById(pageId).classList.remove('hidden');
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            document.getElementById('login-page').classList.add('hidden');
+            document.getElementById('onboarding-page').classList.remove('hidden');
+        });
+
+        function saveName() {
+            const name = document.getElementById('userNameInput').value;
+            if(!name) return alert("Masukkan nama Anda");
+            updateNameUI(name);
+            document.getElementById('onboarding-page').classList.add('hidden');
+            document.getElementById('main-app').classList.remove('hidden');
+        }
+
+        function updateNameUI(name) {
+            document.getElementById('navName').innerText = name.split(' ')[0];
+            document.getElementById('welcomeName').innerText = name;
+            document.getElementById('profileNameDisplay').innerText = name;
+            const avatarUrl = `https://ui-avatars.com/api/?name=${name}&background=B9E5E8&color=fff`;
+            document.getElementById('navAvatar').src = avatarUrl;
+            document.getElementById('profileAvatar').src = avatarUrl;
+        }
+
+        function updateName() {
+            const n = document.getElementById('newNameInput').value;
+            if(n) { updateNameUI(n); alert("Nama diperbarui!"); document.getElementById('newNameInput').value = ""; }
+        }
+
+        // --- PRODUCT LOGIC ---
+        function openProduct(id) {
+            activeProduct = products.find(p => p.id === id);
+            document.getElementById('modal-img').src = activeProduct.img;
+            document.getElementById('modal-brand').innerText = activeProduct.brand;
+            document.getElementById('modal-name').innerText = activeProduct.name;
+            document.getElementById('modal-price').innerText = `Rp ${activeProduct.price.toLocaleString('id-ID')}`;
+            
+            const shadeBox = document.getElementById('shade-options');
+            shadeBox.innerHTML = '';
+            activeProduct.shades.forEach(s => {
+                shadeBox.innerHTML += `<div class="w-8 h-8 rounded-full border border-slate-200 cursor-pointer hover:scale-110 transition-transform" style="background-color: ${s}"></div>`;
+            });
+
+            // AI Logic in Modal
+            const aiAlert = document.getElementById('ai-match-alert');
+            if(currentUserTone && activeProduct.tone === currentUserTone) {
+                aiAlert.classList.remove('hidden');
+            } else {
+                aiAlert.classList.add('hidden');
+            }
+
+            // Fav icon state
+            const isFav = favorites.includes(id);
+            document.getElementById('fav-btn').className = isFav ? "w-16 py-4 bg-red-50 rounded-2xl flex items-center justify-center text-red-400" : "w-16 py-4 bg-slate-50 rounded-2xl flex items-center justify-center text-slate-300";
+
+            document.getElementById('product-modal').classList.remove('hidden');
+        }
+
+        function closeModal() { document.getElementById('product-modal').classList.add('hidden'); }
+
+        function renderProducts() {
+            const containers = ['featured-products', 'shop-products'];
+            containers.forEach(cid => {
+                const c = document.getElementById(cid);
+                if(!c) return;
+                c.innerHTML = '';
+                const list = cid === 'featured-products' ? products.slice(0, 4) : products;
+                list.forEach(p => {
+                    c.innerHTML += `
+                        <div class="bg-white p-5 rounded-[40px] border border-blue-50 shadow-soft group transition-all hover:-translate-y-2 cursor-pointer" onclick="openProduct(${p.id})">
+                            <div class="h-40 bg-slate-50 rounded-[30px] mb-4 overflow-hidden"><img src="${p.img}" class="w-full h-full object-cover"></div>
+                            <p class="text-[9px] font-bold text-blue-200 mb-1 tracking-widest uppercase">${p.brand}</p>
+                            <h5 class="font-bold text-sm mb-3">${p.name}</h5>
+                            <div class="flex justify-between items-center">
+                                <span class="font-bold text-slate-700 text-xs">Rp ${p.price.toLocaleString('id-ID')}</span>
+                                <div class="w-8 h-8 rounded-full soft-blue-bg flex items-center justify-center text-blue-400 text-xs"><i class="fa-solid fa-eye"></i></div>
+                            </div>
+                        </div>
+                    `;
+                });
+            });
+        }
+
+        // --- SCAN LOGIC ---
+        function handleScan(e) {
+            document.getElementById('upload-container').classList.add('hidden');
+            document.getElementById('scan-loading').classList.remove('hidden');
+            
+            setTimeout(() => {
+                const tones = ['Light', 'Neutral', 'Tan'];
+                currentUserTone = tones[Math.floor(Math.random() * tones.length)];
+                document.getElementById('res-tone').innerText = currentUserTone;
+                
+                const recContainer = document.getElementById('ai-recommends');
+                recContainer.innerHTML = '';
+                products.filter(p => p.tone === currentUserTone).slice(0, 2).forEach(p => {
+                    recContainer.innerHTML += `
+                        <div class="bg-white p-6 rounded-[40px] border-2 border-green-100 flex items-center gap-6" onclick="openProduct(${p.id})">
+                            <img src="${p.img}" class="w-20 h-20 rounded-2xl object-cover">
+                            <div>
+                                <p class="text-[9px] font-bold text-green-400 uppercase">Match Perfect ✨</p>
+                                <h5 class="font-bold text-sm">${p.name}</h5>
+                                <p class="text-xs font-bold text-slate-400">Rp ${p.price.toLocaleString('id-ID')}</p>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                document.getElementById('scan-loading').classList.add('hidden');
+                showPage('result-page');
+            }, 3000);
+        }
+
+        // --- CART & FAV LOGIC ---
+        function addToCartFromModal() {
+            cart.push(activeProduct);
+            updateCartUI();
+            closeModal();
+            alert("Produk ditambahkan ke keranjang!");
+        }
+
+        function toggleFavoriteFromModal() {
+            if(favorites.includes(activeProduct.id)) {
+                favorites = favorites.filter(id => id !== activeProduct.id);
+            } else {
+                favorites.push(activeProduct.id);
+            }
+            openProduct(activeProduct.id); // Refresh modal icon
+        }
+
+        function updateCartUI() {
+            document.getElementById('cart-count').innerText = cart.length;
+            const container = document.getElementById('cart-items');
+            const summary = document.getElementById('cart-summary');
+            const empty = document.getElementById('cart-empty');
+            
+            if(cart.length === 0) {
+                container.innerHTML = '';
+                summary.classList.add('hidden');
+                empty.classList.remove('hidden');
+                return;
+            }
+
+            empty.classList.add('hidden');
+            summary.classList.remove('hidden');
+            container.innerHTML = '';
+            let total = 0;
+            cart.forEach((item, index) => {
+                total += item.price;
+                container.innerHTML += `
+                    <div class="bg-white p-6 rounded-[30px] flex items-center justify-between border border-blue-50">
+                        <div class="flex items-center gap-4">
+                            <img src="${item.img}" class="w-16 h-16 rounded-xl object-cover">
+                            <div><h5 class="font-bold text-sm">${item.name}</h5><p class="text-xs text-blue-300 font-bold">Rp ${item.price.toLocaleString('id-ID')}</p></div>
+                        </div>
+                        <button onclick="removeFromCart(${index})" class="text-red-300 hover:text-red-500"><i class="fa-solid fa-trash-can"></i></button>
+                    </div>
+                `;
+            });
+            document.getElementById('cart-total').innerText = `Rp ${total.toLocaleString('id-ID')}`;
+        }
+
+        function removeFromCart(idx) {
+            cart.splice(idx, 1);
+            updateCartUI();
+        }
+
+        // Init
+        renderProducts();
+    </script>
+</body>
+</html>
